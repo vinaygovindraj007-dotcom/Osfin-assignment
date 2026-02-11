@@ -1,146 +1,173 @@
-🏦 Intelligent Transaction Reconciliation System
-📌 Overview
+# 🏦 Intelligent Transaction Reconciliation System
 
-This project implements an intelligent Bank-to-Check Transaction Reconciliation System that automatically matches transactions between:
+---
 
-bank_statements.csv
+## 📌 Overview
 
-check_register.csv
+This project implements an intelligent **Bank-to-Check Transaction Reconciliation System** that automatically matches transactions between:
 
-The system combines rule-based logic, semantic similarity (NLP embeddings), and optimization algorithms to produce high-quality one-to-one matches with confidence scores.
+- `bank_statements.csv`
+- `check_register.csv`
 
-The goal is to simulate a real-world financial reconciliation workflow using scalable and explainable techniques.
+The system combines **rule-based logic, semantic similarity (NLP embeddings), and optimization algorithms** to produce high-quality one-to-one matches with confidence scores.
 
-🚀 Key Highlights
+The objective is to simulate a real-world financial reconciliation workflow using scalable, explainable, and modular techniques.
 
-Multi-phase matching pipeline (rule-based + optimization)
+---
 
-Semantic similarity using Sentence Transformers
+## 🚀 Key Highlights
 
-Weighted confidence scoring model
+- Multi-phase matching pipeline (rule-based + optimization)
+- Semantic similarity using Sentence Transformers (`all-MiniLM-L6-v2`)
+- Weighted confidence scoring model
+- Hungarian Algorithm for optimal bipartite matching
+- Greedy fallback strategy
+- Iterative refinement using weak supervision
+- Automated evaluation (Precision, Recall, F1 Score)
+- Confidence distribution analysis
 
-Hungarian Algorithm for optimal bipartite matching
+---
 
-Greedy fallback strategy
+## 🧠 System Architecture
 
-Iterative refinement using weak supervision
+The reconciliation pipeline runs in multiple structured phases:
 
-Automated evaluation (Precision, Recall, F1 Score)
+### Phase 1 — High Precision Matching
+- Unique amount matching within tolerance  
+- Strict date validation  
+- Transaction type consistency checks  
 
-Confidence distribution analysis
+### Phase 2 — Global Optimization
+- Text embeddings generated using `all-MiniLM-L6-v2`
+- Multi-feature similarity scoring:
+  - Text similarity  
+  - Amount difference  
+  - Date difference  
+  - Transaction type match  
+- Hungarian algorithm ensures optimal one-to-one mapping  
 
-🧠 System Architecture
+### Phase 3 — Greedy Refinement
+- Captures remaining high-confidence unmatched pairs  
+- Prevents duplicate assignments  
 
-The reconciliation process runs in multiple stages:
+### Phase 4 — Iterative Improvement
+- Uses high-confidence matches as validated signals  
+- Refines matching over multiple iterations  
 
-Phase 1 — High Precision Matching
+Each match is assigned a **confidence score between 0 and 1** representing match reliability.
 
-Unique amount matching within tolerance
+---
 
-Strict date and transaction type validation
-
-Phase 2 — Global Optimization
-
-Text embeddings generated using all-MiniLM-L6-v2
-
-Multi-feature similarity scoring
-
-Hungarian algorithm to ensure optimal one-to-one mapping
-
-Phase 3 — Greedy Refinement
-
-Captures remaining high-confidence pairs
-
-Phase 4 — Iterative Improvement
-
-Uses high-confidence matches as validated signals
-
-Refines matching across multiple iterations
-
-Each match is assigned a confidence score between 0 and 1.
-
-📊 Evaluation Metrics
+## 📊 Evaluation Metrics
 
 The system evaluates performance using:
 
-Precision
+- Precision  
+- Recall  
+- F1 Score  
+- Duplicate detection analysis  
+- Method-wise performance breakdown  
+- Confidence score distribution  
 
-Recall
+The evaluation module supports:
+- Exact evaluation (when ground truth is available)
+- Heuristic-based estimation (when ground truth is unavailable)
 
-F1 Score
+---
 
-Duplicate detection
+## 📂 Project Structure
 
-Method-wise performance breakdown
+```
+project/
+│
+├── data/
+│   ├── raw/
+│   └── output/
+│
+├── src/
+│   ├── preprocessing.py
+│   ├── features.py
+│   ├── matcher.py
+│   └── evaluation.py
+│
+├── main.py
+└── requirements.txt
+```
 
-Confidence score distribution
+---
 
-This allows performance monitoring even when ground truth data is unavailable (heuristic-based estimation supported).
+## 🛠️ Tech Stack
 
-🛠️ Tech Stack
+- Python 3.9+
+- Pandas
+- NumPy
+- Scikit-learn
+- Sentence Transformers
+- PyTorch
+- SciPy
 
-Python 3.9+
+---
 
-Pandas
+## ⚙️ Installation
 
-NumPy
-
-Scikit-learn
-
-Sentence Transformers
-
-PyTorch
-
-SciPy
-
-⚙️ Installation
-git clone <repo-link>
+```bash
+git clone <repository-link>
 cd project
+
 python -m venv venv
 source venv/bin/activate      # macOS/Linux
 venv\Scripts\activate         # Windows
+
 pip install -r requirements.txt
+```
 
-▶️ Running the Project
+---
+
+## ▶️ Running the Project
+
+```bash
 python main.py
+```
 
+### Outputs Generated
 
-Outputs:
+- Preprocessed datasets  
+- Final matched transactions (`final_matches.csv`)  
+- Evaluation metrics report  
+- Confidence distribution summary  
 
-Preprocessed datasets
+---
 
-Final matched transactions
+## 💡 Design Principles
 
-Evaluation metrics report
+- **Explainability**  
+  Each match is supported by interpretable similarity features.
 
-💡 Design Principles
+- **Modularity**  
+  Clear separation between preprocessing, feature engineering, matching, and evaluation.
 
-Explainability – Each match is backed by interpretable similarity features
+- **Scalability**  
+  Optimization-based matching ensures globally consistent one-to-one assignments.
 
-Modularity – Clear separation of preprocessing, feature engineering, matching, and evaluation
+- **Practicality**  
+  Designed to reflect real financial reconciliation constraints and workflows.
 
-Scalability – Optimization-based matching ensures global consistency
+---
 
-Practicality – Mimics real financial reconciliation constraints
+## 🎯 Real-World Applications
 
-🎯 Real-World Applications
+- Bank reconciliation automation  
+- Audit support systems  
+- Accounting workflow optimization  
+- Financial anomaly detection  
+- Intelligent transaction matching engines  
 
-Bank reconciliation automation
+---
 
-Audit support systems
+## 📈 Future Improvements
 
-Accounting workflow optimization
-
-Financial anomaly detection pipelines
-
-Intelligent transaction matching engines
-
-📈 Future Improvements
-
-Learnable weight optimization (supervised training)
-
-Graph-based matching approaches
-
-Model-based confidence calibration
-
-Dashboard visualization for reconciliation monitoring
+- Learnable weight optimization (supervised training)
+- Graph-based matching approaches
+- Confidence calibration models
+- Dashboard-based reconciliation monitoring
+- Large-scale performance benchmarking
